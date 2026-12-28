@@ -1,4 +1,11 @@
 import Link from "next/link";
+import {
+  PixelCat,
+  PixelCloud,
+  PixelDeskScene,
+  PixelHeart,
+  PixelSparkle,
+} from "./PixelArt";
 
 const COLUMNS = [
   {
@@ -91,8 +98,57 @@ const SOCIALS = [
 
 export function Footer({ compact = false }: { compact?: boolean }) {
   return (
-    <footer className="footer-shell" aria-label="Footer">
-      <div className="wrap">
+    <footer
+      className={`footer-shell footer-pixel${compact ? " is-compact" : ""}`}
+      aria-label="Footer"
+    >
+      <div className="footer-pixel-strip" aria-hidden="true" />
+      <div className="footer-pixel-deco" aria-hidden="true">
+        <PixelCloud className="footer-pixel-cloud footer-pixel-cloud--1" />
+        <PixelCloud className="footer-pixel-cloud footer-pixel-cloud--2" flip />
+        <PixelSparkle className="footer-pixel-spark footer-pixel-spark--1" />
+        <PixelSparkle className="footer-pixel-spark footer-pixel-spark--2" />
+        <PixelHeart className="footer-pixel-heart" />
+      </div>
+
+      <div className="wrap footer-pixel-inner">
+        {compact ? null : (
+          <div className="footer-pixel-top">
+            <div className="footer-pixel-brand">
+              <div className="footer-brand-row">
+                <PixelCat className="footer-brand-cat" />
+                <p className="footer-brand-logo">
+                  LoveForCode<span>.</span>
+                  <small>2.0</small>
+                </p>
+              </div>
+              <p className="footer-brand-tagline">
+                Think. Build. Innovate. 36 hours, 6 tracks and one zero hour
+                with the Web &amp; Coding Club at NIT Patna.
+              </p>
+              <div className="footer-brand-meta">
+                <span>12–14 Feb 2027</span>
+                <span>NIT Patna</span>
+                <span>₹17,000 pool</span>
+              </div>
+            </div>
+
+            <div className="footer-pixel-cta">
+              <span className="footer-cta-kicker">
+                Zero hour is coming — bring your team.
+              </span>
+              <Link
+                href="/register"
+                className="footer-pixel-btn"
+                data-primary-cta="footer"
+              >
+                Register your team
+                <span className="pixel-btn-arrow" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        )}
+
         {compact ? null : (
           <nav className="footer-grid" aria-label="Footer navigation">
             {COLUMNS.map((col) => (
@@ -140,8 +196,8 @@ export function Footer({ compact = false }: { compact?: boolean }) {
         </div>
       </div>
 
-      <div className="footer-watermark-wrap" aria-hidden="true">
-        <span className="footer-watermark">LoveForCode</span>
+      <div className="footer-pixel-scene" aria-hidden="true">
+        <PixelDeskScene className="footer-pixel-desk" idPrefix="px-footer-desk" />
       </div>
     </footer>
   );

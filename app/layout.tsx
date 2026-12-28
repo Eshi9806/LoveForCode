@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Pixelify_Sans,
+  Plus_Jakarta_Sans,
+  Press_Start_2P,
+  Titan_One,
+} from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -16,6 +22,27 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-jakarta",
+  display: "swap",
+});
+
+const titan = Titan_One({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-titan",
+  display: "swap",
+});
+
+const pixelify = Pixelify_Sans({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-pixel-body",
+  display: "swap",
+});
+
+const pressStart = Press_Start_2P({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-pixel",
   display: "swap",
 });
 
@@ -51,7 +78,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${jakarta.variable}`}>
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${jakarta.variable} ${titan.variable} ${pixelify.variable} ${pressStart.variable}`}
+    >
       <body>
         <PageLoader />
         <SmoothScroll />

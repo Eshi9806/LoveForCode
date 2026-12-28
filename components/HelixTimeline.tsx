@@ -90,11 +90,11 @@ function paintPanelCanvas(
 
   ctx.clearRect(0, 0, w, h);
 
-  // Dark editorial base gradient
+  // Pixel-wine base gradient
   const bg = ctx.createLinearGradient(0, 0, w, h);
-  bg.addColorStop(0, "#21070E");
-  bg.addColorStop(0.55, "#120307");
-  bg.addColorStop(1, "#0B0305");
+  bg.addColorStop(0, "#3a102c");
+  bg.addColorStop(0.55, "#1c0611");
+  bg.addColorStop(1, "#12030a");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
@@ -118,62 +118,66 @@ function paintPanelCanvas(
     ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
     ctx.restore();
 
-    // Soft crimson / dark vignette grade matching LFC dark palette
+    // Wine/plum pixel tint over the photo
     const tint = ctx.createLinearGradient(0, 0, w, h);
-    tint.addColorStop(0, "rgba(11, 3, 5, 0.78)");
-    tint.addColorStop(0.45, "rgba(193, 18, 44, 0.22)");
-    tint.addColorStop(1, "rgba(11, 3, 5, 0.88)");
+    tint.addColorStop(0, "rgba(18, 3, 10, 0.78)");
+    tint.addColorStop(0.45, "rgba(255, 122, 168, 0.2)");
+    tint.addColorStop(1, "rgba(18, 3, 10, 0.9)");
     ctx.fillStyle = tint;
     ctx.fillRect(0, 0, w, h);
   } else {
     // Subtle diagonal light glow when no image is passed
     const rad = ctx.createRadialGradient(w * 0.78, h * 0.2, 20, w * 0.78, h * 0.2, w * 0.55);
-    rad.addColorStop(0, "rgba(232, 35, 66, 0.32)");
-    rad.addColorStop(1, "rgba(11, 3, 5, 0)");
+    rad.addColorStop(0, "rgba(255, 122, 168, 0.3)");
+    rad.addColorStop(1, "rgba(18, 3, 10, 0)");
     ctx.fillStyle = rad;
     ctx.fillRect(0, 0, w, h);
   }
 
-  // Subtle architectural grid lines inside the panel
-  ctx.strokeStyle = "rgba(246, 238, 228, 0.06)";
-  ctx.lineWidth = 1;
-  for (let x = 128; x < w; x += 128) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, h);
-    ctx.stroke();
+  // Pixel dot grid inside the panel
+  ctx.fillStyle = "rgba(251, 245, 238, 0.09)";
+  for (let x = 28; x < w; x += 32) {
+    for (let y = 28; y < h; y += 32) {
+      ctx.fillRect(x, y, 2, 2);
+    }
   }
 
-  // Crisp top & bottom hairline accents
-  ctx.strokeStyle = "rgba(242, 205, 124, 0.45)";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(1, 1, w - 2, h - 2);
+  // Crisp pixel border & corner marks
+  ctx.strokeStyle = "rgba(242, 205, 124, 0.6)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(1.5, 1.5, w - 3, h - 3);
 
-  // Small crimson accent bar top-left
-  ctx.fillStyle = HELIX_CONFIG.colors.crimsonBright;
-  ctx.fillRect(36, 36, 44, 4);
+  ctx.fillStyle = "#ff7aa8";
+  ctx.fillRect(36, 34, 28, 8);
+  ctx.fillStyle = "#8ed19a";
+  ctx.fillRect(70, 34, 12, 8);
 
+  const rootStyle = getComputedStyle(document.documentElement);
   const uiFont =
-    getComputedStyle(document.body).fontFamily || "Archivo, sans-serif";
+    getComputedStyle(document.body).fontFamily || "sans-serif";
+  const pixelFont =
+    rootStyle.getPropertyValue("--font-pixel").trim() || uiFont;
+  const titanFont =
+    rootStyle.getPropertyValue("--font-titan").trim() || uiFont;
 
-  // Subtle index + date watermark inside canvas (primary crisp copy lives in 2D HTML overlay)
+  // Pixel index + date watermark inside canvas (primary crisp copy lives in 2D HTML overlay)
   ctx.fillStyle = HELIX_CONFIG.colors.gold;
-  ctx.font = `600 21px ${uiFont}`;
+  ctx.font = `400 17px ${pixelFont}`;
   ctx.textBaseline = "top";
-  ctx.fillText(`${displayNumber}  ·  ${event.date.toUpperCase()}`, 96, 28);
+  ctx.fillText(`${displayNumber}  //  ${event.date.toUpperCase()}`, 100, 29);
 
-  // Large muted editorial title along bottom edge
-  ctx.fillStyle = "rgba(246, 238, 228, 0.94)";
-  ctx.font = `800 62px ${uiFont}`;
+  // Large arcade sticker title along bottom edge
+  ctx.fillStyle = "#fbf5ee";
+  ctx.font = `400 56px ${titanFont}`;
   ctx.textBaseline = "bottom";
-  ctx.fillText(event.title.toUpperCase(), 36, h - 34, w - 72);
+  ctx.fillText(event.title.toUpperCase(), 36, h - 30, w - 72);
 
   // Top-right corner phase label
-  ctx.fillStyle = "rgba(246, 238, 228, 0.56)";
-  ctx.font = `600 18px ${uiFont}`;
+  ctx.fillStyle = "rgba(251, 245, 238, 0.62)";
+  ctx.font = `400 12px ${pixelFont}`;
   ctx.textAlign = "right";
   ctx.textBaseline = "top";
-  ctx.fillText(event.phase.toUpperCase(), w - 36, 30);
+  ctx.fillText(event.phase.toUpperCase(), w - 36, 42);
   ctx.textAlign = "left";
 }
 

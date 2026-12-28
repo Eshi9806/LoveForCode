@@ -1,6 +1,7 @@
 import { TIMELINE } from "@/lib/data";
 import { HelixTimelineMount } from "./HelixTimelineMount";
 import type { HelixTimelineEvent } from "./HelixTimeline";
+import { PixelStars } from "./PixelArt";
 import { Reveal } from "./Reveal";
 import { TimelineClock } from "./TimelineClock";
 
@@ -26,18 +27,19 @@ const HELIX_EVENTS: HelixTimelineEvent[] = TIMELINE.map((item, idx) => ({
 export function Timeline() {
   return (
     <section
-      className="band band-dark timeline-helix-section"
+      className="band band-dark timeline-helix-section pixel-section pixel-timeline"
       id="timeline"
     >
+      <PixelStars />
       <div className="wrap">
         <div className="timeline-head">
           <Reveal className="timeline-head-left">
-            <span className="label">
+            <span className="label pixel-kicker">
               <span className="label-dot" /> 04 — The Countdown
             </span>
-            <h2 className="h2" style={{ marginTop: 18 }}>
-              The road to{" "}
-              <span className="kw accent-dark">zero hour.</span>
+            <h2 className="h2 pixel-section-title" style={{ marginTop: 18 }}>
+              <span className="px-title-line px-title-gold">The road to</span>{" "}
+              <span className="px-title-line px-title-pink">zero hour.</span>
             </h2>
           </Reveal>
           <Reveal className="timeline-head-right" delay={100}>

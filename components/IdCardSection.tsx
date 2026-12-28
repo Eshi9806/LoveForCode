@@ -5,6 +5,7 @@ import { Download, RotateCcw, Upload } from "lucide-react";
 import { TRACKS } from "@/lib/data";
 import { IdCardArt, computeSerial } from "./IdCardArt";
 import { MagneticButton } from "./MagneticButton";
+import { PixelStars } from "./PixelArt";
 import { Reveal } from "./Reveal";
 
 const CARD_W = 1080;
@@ -187,17 +188,18 @@ export function IdCardSection() {
   };
 
   return (
-    <section className="band band-dark" id="id-card">
+    <section className="band band-dark pixel-section pixel-idcard" id="id-card">
+      <PixelStars />
       <div className="wrap">
         <div className="idcard-grid">
           <div className="idcard-copy">
             <Reveal>
-              <span className="label">
+              <span className="label pixel-kicker">
                 <span className="label-dot" /> 05 — Your Pass
               </span>
-              <h2 className="h2" style={{ marginTop: 18 }}>
-                Your pass{" "}
-                <span className="kw accent-dark">for zero hour.</span>
+              <h2 className="h2 pixel-section-title" style={{ marginTop: 18 }}>
+                <span className="px-title-line px-title-gold">Your pass</span>{" "}
+                <span className="px-title-line px-title-pink">for zero hour.</span>
               </h2>
               <p className="body-copy" style={{ marginTop: 16 }}>
                 Customize your hackathon badge, export a crisp PNG, and share it
@@ -207,6 +209,13 @@ export function IdCardSection() {
 
             <Reveal delay={100}>
               <div className="idcard-panel">
+                <div className="px-panel-bar" aria-hidden="true">
+                  <span className="px-panel-dot px-panel-dot--red" />
+                  <span className="px-panel-dot px-panel-dot--gold" />
+                  <span className="px-panel-dot px-panel-dot--sage" />
+                  <em>lfc://zero-hour/id-pass</em>
+                </div>
+                <div className="idcard-panel-body">
                 <div className="idcard-form">
                   <div className="field">
                     <label htmlFor="idc-name">Full name</label>
@@ -332,6 +341,7 @@ export function IdCardSection() {
                     {shareNote}
                   </p>
                 ) : null}
+                </div>
               </div>
             </Reveal>
           </div>

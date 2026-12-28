@@ -2,7 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { TRACKS } from "@/lib/data";
 import themeTime from "../public/images/theme-time.jpg";
@@ -11,6 +11,7 @@ import themeFinance from "../public/images/theme-finance.jpg";
 import themeAgents from "../public/images/theme-agents.jpg";
 import themeShadow from "../public/images/theme-shadow.jpg";
 import themeOpen from "../public/images/theme-open.jpg";
+import { PixelStars } from "./PixelArt";
 import { Reveal } from "./Reveal";
 
 const TRACK_VISUALS: Record<
@@ -72,18 +73,19 @@ export function Tracks() {
 
   return (
     <section
-      className="band band-dark"
+      className="band band-dark pixel-section pixel-tracks"
       id="tracks"
     >
+      <PixelStars />
       <div className="wrap">
         <div className="tracks-head">
           <Reveal className="tracks-head-left">
-            <span className="label">
+            <span className="label pixel-kicker">
               <span className="label-dot" /> 01 — The Arenas
             </span>
-            <h2 className="h2" style={{ marginTop: 18 }}>
-              Six tracks.{" "}
-              <span className="kw accent-dark">One night.</span>
+            <h2 className="h2 pixel-section-title" style={{ marginTop: 18 }}>
+              <span className="px-title-line px-title-gold">Six tracks.</span>{" "}
+              <span className="px-title-line px-title-pink">One night.</span>
             </h2>
           </Reveal>
           <Reveal className="tracks-head-right" delay={120}>
@@ -104,6 +106,7 @@ export function Tracks() {
                   key={track.index}
                   role="listitem"
                   className={`track-panel ${isOpen ? "is-open" : ""}`}
+                  style={{ "--track-accent": meta.color } as CSSProperties}
                   onMouseEnter={() => setActive(idx)}
                   onFocus={() => setActive(idx)}
                 >

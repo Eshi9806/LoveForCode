@@ -7,6 +7,7 @@ import themeAgents from "../public/images/theme-agents.jpg";
 import themeTime from "../public/images/theme-time.jpg";
 import themeShadow from "../public/images/theme-shadow.jpg";
 import themeHuman from "../public/images/theme-human.jpg";
+import { PixelStars } from "./PixelArt";
 import { Reveal } from "./Reveal";
 
 const PILLARS = [
@@ -50,17 +51,18 @@ const MARQUEE_IMAGES: Array<{
 export function About() {
   return (
     <section
-      className="band band-dark"
+      className="band band-dark pixel-section pixel-about"
       id="about"
     >
+      <PixelStars />
       <div className="wrap">
         <Reveal className="about-head">
-          <span className="label">
+          <span className="label pixel-kicker">
             <span className="label-dot" /> 06 — The Story
           </span>
-          <h2 className="h2" style={{ marginTop: 18 }}>
-            We come alive{" "}
-            <span className="kw accent-dark">after midnight.</span>
+          <h2 className="h2 pixel-section-title" style={{ marginTop: 18 }}>
+            <span className="px-title-line px-title-gold">We come alive</span>{" "}
+            <span className="px-title-line px-title-pink">after midnight.</span>
           </h2>
         </Reveal>
 

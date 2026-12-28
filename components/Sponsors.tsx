@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { SPONSORS, type Sponsor } from "@/lib/data";
 import { MagneticButton } from "./MagneticButton";
+import { PixelStars } from "./PixelArt";
 import { Reveal } from "./Reveal";
 
 const ICONS = {
@@ -50,18 +51,19 @@ function SponsorCell({
 export function Sponsors() {
   return (
     <section
-      className="band band-dark sponsors-band"
+      className="band band-dark sponsors-band pixel-section pixel-sponsors"
       id="sponsors"
     >
+      <PixelStars />
       <div className="wrap">
         <div className="sponsors-head">
           <Reveal className="sponsors-head-left">
-            <span className="label">
+            <span className="label pixel-kicker">
               <span className="label-dot" /> 07 — The Enablers
             </span>
-            <h2 className="h2" style={{ marginTop: 18 }}>
-              Powered by the{" "}
-              <span className="kw accent-dark">best in the room.</span>
+            <h2 className="h2 pixel-section-title" style={{ marginTop: 18 }}>
+              <span className="px-title-line px-title-gold">Powered by the</span>{" "}
+              <span className="px-title-line px-title-pink">best in the room.</span>
             </h2>
           </Reveal>
           <Reveal className="sponsors-head-right" delay={100}>

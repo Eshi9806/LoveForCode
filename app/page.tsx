@@ -1,7 +1,7 @@
 import { About } from "@/components/About";
 import { Footer } from "@/components/Footer";
-import { Hero } from "@/components/Hero";
 import { IdCardSection } from "@/components/IdCardSection";
+import { PixelHero } from "@/components/PixelHero";
 import { Prizes } from "@/components/Prizes";
 import { Sponsors } from "@/components/Sponsors";
 import { Themes } from "@/components/Themes";
@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <>
       <main id="main">
-        <Hero />
+        <PixelHero />
         <Tracks />
         <Themes />
         <Prizes />

@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { THEMES } from "@/lib/data";
+import { PixelStars } from "./PixelArt";
 import themeCommunity from "../public/images/theme-community.jpg";
 import themeCyber from "../public/images/theme-cyber.jpg";
 import themeDisaster from "../public/images/theme-disaster.jpg";
@@ -349,12 +350,13 @@ export function Themes() {
     <section
       ref={sectionRef}
       id="themes"
-      className={`themes-section${isStatic ? " is-static" : ""}`}
+      className={`themes-section pixel-themes${isStatic ? " is-static" : ""}`}
       data-sticky-top
       aria-labelledby="themes-title"
     >
       <div className="themes-sticky">
         <div className="themes-backdrop" aria-hidden="true">
+          <PixelStars className="pixel-themes-stars" />
           <span className="themes-glow" />
           <svg
             className="themes-orbit"
@@ -383,12 +385,12 @@ export function Themes() {
 
         <div className="wrap themes-head">
           <div className="themes-head-left">
-            <span className="label">
+            <span className="label pixel-kicker">
               <span className="label-dot" /> 02 — The Themes
             </span>
-            <h2 id="themes-title" className="themes-title">
-              Eight themes.{" "}
-              <span className="kw accent-dark">Start anywhere.</span>
+            <h2 id="themes-title" className="themes-title pixel-section-title">
+              <span className="px-title-line px-title-gold">Eight themes.</span>{" "}
+              <span className="px-title-line px-title-pink">Start anywhere.</span>
             </h2>
           </div>
           <p className="themes-head-copy">
