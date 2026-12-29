@@ -8,27 +8,27 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { THEMES } from "@/lib/data";
 import { PixelStars } from "./PixelArt";
-import themeCommunity from "../public/images/theme-community.jpg";
-import themeCyber from "../public/images/theme-cyber.jpg";
-import themeDisaster from "../public/images/theme-disaster.jpg";
-import themeFinance from "../public/images/theme-finance.jpg";
-import themeFood from "../public/images/theme-food.jpg";
-import themeHealth from "../public/images/theme-health2.jpg";
-import themeLaw from "../public/images/theme-law.jpg";
-import themeOpen from "../public/images/theme-open.jpg";
+import themeCommunity from "../public/images/community1.jpg";
+import themeCyber from "../public/images/cyber-security.jpg";
+import themeDisaster from "../public/images/disaster-management.jpg";
+import themeFinance from "../public/images/finance.jpg";
+import themeFood from "../public/images/Food.jpeg";
+import themeHealth from "../public/images/Healthcare.jpeg";
+import themeLaw from "../public/images/Law.png";
+import themeOpen from "../public/images/Open.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
 // Static imports give us intrinsic dimensions + automatic blur placeholders
 const THEME_IMAGES: Record<string, StaticImageData> = {
-  "/images/theme-community.jpg": themeCommunity,
-  "/images/theme-cyber.jpg": themeCyber,
-  "/images/theme-disaster.jpg": themeDisaster,
-  "/images/theme-finance.jpg": themeFinance,
-  "/images/theme-food.jpg": themeFood,
-  "/images/theme-health2.jpg": themeHealth,
-  "/images/theme-law.jpg": themeLaw,
-  "/images/theme-open.jpg": themeOpen,
+  "/images/community.png": themeCommunity,
+  "/images/cyber-security.jpg": themeCyber,
+  "/images/disaster-management.jpg": themeDisaster,
+  "/images/finance.jpg": themeFinance,
+  "/images/Food.jpeg": themeFood,
+  "/images/Healthcare.jpeg": themeHealth,
+  "/images/Law.png": themeLaw,
+  "/images/Open.png": themeOpen,
 };
 
 const COUNT = THEMES.length;
