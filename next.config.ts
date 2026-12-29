@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   images: {
     // Serve modern formats from Next's image optimizer (AVIF first, WebP fallback)
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 90],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   devIndicators: false,
