@@ -5,12 +5,12 @@ import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { TRACKS } from "@/lib/data";
-import themeTime from "../public/images/Web-development.png";
-import themeHuman from "../public/images/app-development.jpg";
-import themeFinance from "../public/images/BLOCKCHAIN.png";
-import themeAgents from "../public/images/theme-AI_ML.jpg";
-import themeShadow from "../public/images/cyber-security.jpg";
-import themeOpen from "../public/images/Open.png";
+import themeTime from "../public/images/webdev3.jpg";
+import themeHuman from "../public/images/appdev.jpg";
+import themeFinance from "../public/images/blockchain_final.png";
+import themeAgents from "../public/images/AI-ML5.jpg";
+import themeShadow from "../public/images/cyber3.jpg";
+import themeOpen from "../public/images/innovation.jpg";
 import { PixelStars } from "./PixelArt";
 import { Reveal } from "./Reveal";
 
