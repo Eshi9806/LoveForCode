@@ -5,12 +5,12 @@ import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { TRACKS } from "@/lib/data";
-import themeTime from "../public/images/webdev3.jpg";
-import themeHuman from "../public/images/appdev.jpg";
-import themeFinance from "../public/images/blockchain_final.png";
-import themeAgents from "../public/images/AI-ML5.jpg";
-import themeShadow from "../public/images/cyber3.jpg";
-import themeOpen from "../public/images/innovation.jpg";
+import themeTime from "../public/images/tracks/web-dev.jpg";
+import themeHuman from "../public/images/tracks/app-dev.jpg";
+import themeFinance from "../public/images/tracks/blockchain.jpg";
+import themeAgents from "../public/images/tracks/ai-ml.jpg";
+import themeShadow from "../public/images/tracks/cybersecurity.jpg";
+import themeOpen from "../public/images/tracks/open-innovation.jpg";
 import { PixelStars } from "./PixelArt";
 import { Reveal } from "./Reveal";
 
@@ -29,42 +29,42 @@ const TRACK_VISUALS: Record<
     color: "#F2CD7C",
     keywords: ["Frontend", "Full-stack", "Realtime"],
     spine: "Web",
-    position: "center 50%",
+    position: "56% 42%",
   },
   app: {
     image: themeHuman,
     color: "#8ED19A",
     keywords: ["iOS", "Android", "Cross-platform"],
     spine: "App",
-    position: "center 32%",
+    position: "48% 45%",
   },
   blockchain: {
     image: themeFinance,
     color: "#C9A4C4",
     keywords: ["Web3", "DeFi", "Smart Contracts"],
     spine: "Blockchain",
-    position: "center 55%",
+    position: "52% 45%",
   },
   ai: {
     image: themeAgents,
     color: "#FF9EB4",
     keywords: ["Agents", "Vision", "ML"],
     spine: "AI / ML",
-    position: "center 38%",
+    position: "54% 44%",
   },
   cyber: {
     image: themeShadow,
     color: "#F4B6A8",
     keywords: ["Defense", "Crypto", "Zero-Trust"],
     spine: "Cyber",
-    position: "center 46%",
+    position: "55% 44%",
   },
   open: {
     image: themeOpen,
     color: "#E82342",
     keywords: ["Hardware", "Space", "Climate"],
     spine: "Open",
-    position: "center 52%",
+    position: "52% 46%",
   },
 };
 
