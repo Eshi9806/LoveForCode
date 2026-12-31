@@ -112,6 +112,75 @@ export function PixelCat({ className, style }: { className?: string; style?: CSS
   return <PixelSprite rows={CAT_ROWS} palette={CAT_PALETTE} className={className} style={style} />;
 }
 
+/* ── Pixel crescent moon (lo-fi night sky) ────────────────── */
+const MOON_ROWS = [
+  "......OOOOO...",
+  "....OOGGGYOO..",
+  "...OGGYYYYO...",
+  "..OGGYYYO.....",
+  ".OGGYYYO......",
+  ".OGGYYO.......",
+  "OGGYYO........",
+  "OGGYYO........",
+  "OGGYYO........",
+  "OGGYYO........",
+  ".OGGYYO.......",
+  ".OGGYYYO......",
+  "..OGGYYYYO..O.",
+  "...OGGGYYYYYO.",
+  "....OOGGGYYOO.",
+  "......OOOOO...",
+];
+
+const MOON_PALETTE = {
+  O: "#c9923e",
+  G: "#f2cd7c",
+  Y: "#fff2c6",
+};
+
+export function PixelMoon({ className, style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <PixelSprite
+      rows={MOON_ROWS}
+      palette={MOON_PALETTE}
+      className={className}
+      style={style}
+    />
+  );
+}
+
+/* ── Tiny peeking pixel cat (paws resting on rim) ─────────── */
+const PEEK_CAT_ROWS = [
+  "..OO........OO..",
+  ".OWWO......OWWO.",
+  ".OWPWO....OWPWO.",
+  "..OWWOOOOOOWWO..",
+  ".OWWWWWWWWWWWWO.",
+  ".OWWEEWWWWEEWWO.",
+  ".OWWWWWPPWWWWWO.",
+  "..OWWWPWWPWWWO..",
+  ".OWOOWWWWWWOOWO.",
+  "OWPWOWWWWWOWPWOO",
+  ".OO..OOOOOO..OO.",
+];
+
+export function PixelPeekingCat({
+  className,
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <PixelSprite
+      rows={PEEK_CAT_ROWS}
+      palette={CAT_PALETTE}
+      className={className}
+      style={style}
+    />
+  );
+}
+
 /* ── Pixel heart ──────────────────────────────────────────── */
 const HEART_ROWS = [
   ".OO...OO.",

@@ -15,6 +15,7 @@ const LINKS = [
   { label: "ID Card", id: "id-card" },
   { label: "About", id: "about" },
   { label: "Sponsors", id: "sponsors" },
+  { label: "FAQ", id: "faq" },
 ];
 
 export function Nav() {

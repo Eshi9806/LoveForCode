@@ -1,17 +1,17 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import about1 from "../public/images/about-1.png";
-import about2 from "../public/images/about-2.png";
-import about3 from "../public/images/about-3.png";
-import about4 from "../public/images/about-4.png";
-import about5 from "../public/images/about-5.png";
-import about6 from "../public/images/about-6.png";
-import about7 from "../public/images/about-7.png";
-import about8 from "../public/images/about-8.png";
-import about9 from "../public/images/about-9.png";
-import about10 from "../public/images/about-10.png";
-import about11 from "../public/images/about-11.png";
+import about1 from "../public/images/about/about-1.png";
+import about2 from "../public/images/about/about-2.png";
+import about3 from "../public/images/about/about-3.png";
+import about4 from "../public/images/about/about-4.png";
+import about5 from "../public/images/about/about-5.png";
+import about6 from "../public/images/about/about-6.png";
+import about7 from "../public/images/about/about-7.png";
+import about8 from "../public/images/about/about-8.png";
+import about9 from "../public/images/about/about-9.png";
+import about10 from "../public/images/about/about-10.png";
+import about11 from "../public/images/about/about-11.png";
 import { PixelStars } from "./PixelArt";
 import { Reveal } from "./Reveal";
 

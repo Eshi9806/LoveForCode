@@ -1,4 +1,5 @@
 import { TIMELINE } from "@/lib/data";
+import { TimelineCalendarBar } from "./CalendarButtons";
 import { HelixTimelineMount } from "./HelixTimelineMount";
 import type { HelixTimelineEvent } from "./HelixTimeline";
 import { PixelStars } from "./PixelArt";
@@ -22,6 +23,9 @@ const HELIX_EVENTS: HelixTimelineEvent[] = TIMELINE.map((item, idx) => ({
   title: item.title,
   desc: item.desc,
   image: PHASE_IMAGES[idx % PHASE_IMAGES.length],
+  calendarStart: item.calendarStart,
+  calendarEnd: item.calendarEnd,
+  allDay: item.allDay,
 }));
 
 export function Timeline() {
@@ -46,6 +50,7 @@ export function Timeline() {
             <p className="body-copy">
               From first sign-up to the final spotlight at NIT Patna.
             </p>
+            <TimelineCalendarBar items={TIMELINE} />
           </Reveal>
         </div>
 

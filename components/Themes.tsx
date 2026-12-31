@@ -10,11 +10,11 @@ import { THEMES } from "@/lib/data";
 import { PixelStars } from "./PixelArt";
 import themeCommunity from "../public/images/themes/community-building.jpg";
 import themeCyber from "../public/images/themes/cybersecurity.jpg";
-import themeDisaster from "../public/images/disaster3.jpg";
+import themeDisaster from "../public/images/themes/disaster-management.jpg";
 import themeFinance from "../public/images/themes/finance.jpg";
-import themeFood from "../public/images/food1.jpg";
+import themeFood from "../public/images/themes/food-and-hunger.jpg";
 import themeHealth from "../public/images/themes/healthcare.jpg";
-import themeLaw from "../public/images/law and justice.jpeg";
+import themeLaw from "../public/images/themes/law-and-justice.jpg";
 import themeOpen from "../public/images/tracks/open-innovation.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -23,11 +23,11 @@ gsap.registerPlugin(ScrollTrigger);
 const THEME_IMAGES: Record<string, StaticImageData> = {
   "/images/themes/community-building.jpg": themeCommunity,
   "/images/themes/cybersecurity.jpg": themeCyber,
-  "/images/disaster3.jpg": themeDisaster,
+  "/images/themes/disaster-management.jpg": themeDisaster,
   "/images/themes/finance.jpg": themeFinance,
-  "/images/food1.jpg": themeFood,
+  "/images/themes/food-and-hunger.jpg": themeFood,
   "/images/themes/healthcare.jpg": themeHealth,
-  "/images/law and justice.jpeg": themeLaw,
+  "/images/themes/law-and-justice.jpg": themeLaw,
   "/images/tracks/open-innovation.jpg": themeOpen,
 };
 

@@ -78,9 +78,9 @@ export const THEMES: Theme[] = [
     kicker: "Resilience · Response",
     title: "Disaster Management",
     desc: "Early-warning networks and offline-first tools that survive when the grid goes down.",
-    image: "/images/disaster3.jpg",
-    alt: "A glowing storm lantern on a wooden table beside a window lit by lightning",
-    position: "center 55%",
+    image: "/images/themes/disaster-management.jpg",
+    alt: "Illustrated student tuning a vintage ham radio beside a glowing lantern, rolled map, first-aid tin, and a kitten sleeping in a knitted scarf under a stormy arched window",
+    position: "50% 45%",
   },
   {
     index: "04",
@@ -96,9 +96,9 @@ export const THEMES: Theme[] = [
     kicker: "Food systems · Equity",
     title: "Food and Hunger",
     desc: "Smarter supply chains and community kitchens that get good food to every table.",
-    image: "/images/food1.jpg",
-    alt: "Two people sharing a meal at a wooden table in warm window light",
-    position: "center 52%",
+    image: "/images/themes/food-and-hunger.jpg",
+    alt: "Illustrated student in a crooked apron stirring a steaming pot in a warm midnight kitchen surrounded by tiffin boxes, fresh produce, a map tablet, and a cat on a stool",
+    position: "52% 40%",
   },
   {
     index: "06",
@@ -114,9 +114,9 @@ export const THEMES: Theme[] = [
     kicker: "Justice · Access",
     title: "Law and Justice",
     desc: "Plain-language legal aid and case tracking that make justice easier to reach.",
-    image: "/images/law and justice.jpeg",
-    alt: "A bronze statue of Lady Justice on a library desk in warm amber light",
-    position: "center 38%",
+    image: "/images/themes/law-and-justice.jpg",
+    alt: "Illustrated sleepy student in headphones between tall sticky-tabbed law book stacks while a tabby cat tilts a brass balance scale beside a glowing laptop and wooden gavel",
+    position: "50% 42%",
   },
   {
     index: "08",
@@ -129,42 +129,67 @@ export const THEMES: Theme[] = [
   },
 ];
 
-export const TIMELINE = [
+export type TimelineItem = {
+  phase: string;
+  date: string;
+  title: string;
+  desc: string;
+  calendarStart: string;
+  calendarEnd: string;
+  allDay?: boolean;
+};
+
+export const TIMELINE: TimelineItem[] = [
   {
     phase: "Phase 01",
     date: "05 Jan 2027",
     title: "Registrations Open",
     desc: "Assemble your team, pick your track and lock in your spot.",
+    calendarStart: "2027-01-05",
+    calendarEnd: "2027-01-06",
+    allDay: true,
   },
   {
     phase: "Phase 02",
     date: "20 Jan 2027",
     title: "Idea Submission",
     desc: "Submit your abstract and a two-minute pitch.",
+    calendarStart: "2027-01-20",
+    calendarEnd: "2027-01-21",
+    allDay: true,
   },
   {
     phase: "Phase 03",
     date: "28 Jan 2027",
     title: "Shortlist Revealed",
     desc: "Selected squads get confirmation and a mentor match.",
+    calendarStart: "2027-01-28",
+    calendarEnd: "2027-01-29",
+    allDay: true,
   },
   {
     phase: "Phase 04",
     date: "12 Feb 2027 · 18:00",
     title: "Hackathon Begins",
     desc: "Thirty-six hours on the clock. Build through the night.",
+    calendarStart: "2027-02-12T18:00:00+05:30",
+    calendarEnd: "2027-02-14T06:00:00+05:30",
   },
   {
     phase: "Phase 05",
     date: "14 Feb 2027 · 06:00",
     title: "Submissions Close",
     desc: "Repos locked. No extensions after zero hour.",
+    calendarStart: "2027-02-14T05:30:00+05:30",
+    calendarEnd: "2027-02-14T06:30:00+05:30",
   },
   {
     phase: "Phase 06",
     date: "14 Feb 2027 · 16:00",
     title: "Grand Finale",
     desc: "Top teams pitch at NIT Patna. Winners announced.",
+    calendarStart: "2027-02-14T16:00:00+05:30",
+    calendarEnd: "2027-02-14T19:00:00+05:30",
   },
 ];
 
@@ -216,4 +241,62 @@ export const TEAM_STAGES = [
   "Shortlisted",
   "Build Sprint",
   "Grand Finale",
+];
+
+export type FaqItem = {
+  id: string;
+  q: string;
+  a: string;
+  tag: string;
+};
+
+export const FAQS: FaqItem[] = [
+  {
+    id: "team-size",
+    tag: "Teams",
+    q: "How big can our team be, and can we mix colleges?",
+    a: "Teams of 1 to 4 builders are welcome. Cross-college and cross-year squads are completely fine — bring whoever ships best with you.",
+  },
+  {
+    id: "cost",
+    tag: "Access",
+    q: "Is there a registration fee?",
+    a: "No, Love For Code 2.0 is completely free for all shortlisted participants. Food, chai, Wi-Fi, and workspace are covered throughout the 36-hour sprint.",
+  },
+  {
+    id: "eligibility",
+    tag: "Who",
+    q: "Who can participate — do we need prior hackathon experience?",
+    a: "Any college or university student with a valid student ID can apply. First-timers are strongly encouraged — mentors will be on the floor all night to help unblock your build.",
+  },
+  {
+    id: "prebuilt",
+    tag: "Rules",
+    q: "Can we start coding before Zero Hour?",
+    a: "You can brainstorm, sketch wireframes, and pick your stack beforehand, but all project code and designs must be created during the 36-hour window starting 12 Feb 2027 at 18:00 IST. Open-source libraries and APIs are allowed.",
+  },
+  {
+    id: "tracks-themes",
+    tag: "Scope",
+    q: "How do tracks and themes work together?",
+    a: "Pick one track (the tech arena you're building in, like Web, App, AI/ML, Blockchain, Cyber, or Open) and pair it with a theme (the problem space you're solving for). You can switch until idea submission closes.",
+  },
+  {
+    id: "bring",
+    tag: "Venue",
+    q: "What should we bring to NIT Patna?",
+    a: "Your laptop, chargers, an extension cord, valid college ID, water bottle, and a hoodie — the venue gets chilly after midnight. We'll take care of power strips, high-speed Wi-Fi, snacks, and meals.",
+  },
+  {
+    id: "judging",
+    tag: "Judging",
+    q: "How are projects judged in the Grand Finale?",
+    a: "Judges evaluate working functionality, technical execution, originality, impact on the chosen theme, and clarity of your live demo. A sharp working prototype always beats a fancy slide deck.",
+  },
+  {
+    id: "solo",
+    tag: "Help",
+    q: "What if I don't have a team yet?",
+    a: "Register anyway and mark your team size accordingly. Once shortlists are announced, we'll host a quick team-formation mixer before the clock starts so nobody codes alone unless they want to.",
+  },
 ];

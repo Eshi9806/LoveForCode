@@ -1,4 +1,5 @@
 import { About } from "@/components/About";
+import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { IdCardSection } from "@/components/IdCardSection";
 import { PixelHero } from "@/components/PixelHero";
@@ -20,6 +21,7 @@ export default function HomePage() {
         <IdCardSection />
         <About />
         <Sponsors />
+        <Faq />
       </main>
       <Footer />
     </>
