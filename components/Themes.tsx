@@ -8,27 +8,27 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { THEMES } from "@/lib/data";
 import { PixelStars } from "./PixelArt";
-import themeCommunity from "../public/images/theme-community.jpg";
-import themeCyber from "../public/images/theme-cyber.jpg";
-import themeDisaster from "../public/images/theme-disaster.jpg";
-import themeFinance from "../public/images/theme-finance.jpg";
-import themeFood from "../public/images/theme-food.jpg";
-import themeHealth from "../public/images/theme-health2.jpg";
-import themeLaw from "../public/images/theme-law.jpg";
-import themeOpen from "../public/images/theme-open.jpg";
+import themeCommunity from "../public/images/community3.jpg";
+import themeCyber from "../public/images/cyber3.jpg";
+import themeDisaster from "../public/images/disaster3.jpg";
+import themeFinance from "../public/images/Finance_final.jpeg";
+import themeFood from "../public/images/food1.jpg";
+import themeHealth from "../public/images/health_final.jpeg";
+import themeLaw from "../public/images/law and justice.jpeg";
+import themeOpen from "../public/images/innovation.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
 // Static imports give us intrinsic dimensions + automatic blur placeholders
 const THEME_IMAGES: Record<string, StaticImageData> = {
-  "/images/theme-community.jpg": themeCommunity,
-  "/images/theme-cyber.jpg": themeCyber,
-  "/images/theme-disaster.jpg": themeDisaster,
-  "/images/theme-finance.jpg": themeFinance,
-  "/images/theme-food.jpg": themeFood,
-  "/images/theme-health2.jpg": themeHealth,
-  "/images/theme-law.jpg": themeLaw,
-  "/images/theme-open.jpg": themeOpen,
+  "/images/community3.jpg": themeCommunity,
+  "/images/cyber3.jpg": themeCyber,
+  "/images/disaster3.jpg": themeDisaster,
+  "/images/Finance_final.jpeg": themeFinance,
+  "/images/food1.jpg": themeFood,
+  "/images/health_final.jpeg": themeHealth,
+  "/images/law and justice.jpeg": themeLaw,
+  "/images/innovation.jpg": themeOpen,
 };
 
 const COUNT = THEMES.length;
