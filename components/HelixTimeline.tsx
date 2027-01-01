@@ -5,6 +5,7 @@ import * as THREE from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { PhaseCalendarButtons } from "./CalendarButtons";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,6 +16,9 @@ export type HelixTimelineEvent = {
   title: string;
   desc: string;
   image?: string;
+  calendarStart?: string;
+  calendarEnd?: string;
+  allDay?: boolean;
 };
 
 /* ── Tweakable Constants ─────────────────────────────────── */
@@ -196,6 +200,7 @@ function createFallbackVerticalList(events: HelixTimelineEvent[]) {
           <div className="helix-fallback-copy">
             <h3>{event.title}</h3>
             <p>{event.desc}</p>
+            <PhaseCalendarButtons event={event} compact />
           </div>
         </article>
       ))}
@@ -707,6 +712,7 @@ export function HelixTimeline({
             </div>
             <h3 className="helix-title">{activeEvent.title}</h3>
             <p className="helix-desc">{activeEvent.desc}</p>
+            <PhaseCalendarButtons event={activeEvent} />
           </div>
 
           <div className="helix-controls">

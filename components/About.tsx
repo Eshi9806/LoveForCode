@@ -1,12 +1,17 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import aboutHall from "../public/images/about-hall.jpg";
-import aboutCrowd from "../public/images/about-crowd.jpg";
-import themeAgents from "../public/images/theme-agents.jpg";
-import themeTime from "../public/images/theme-time.jpg";
-import themeShadow from "../public/images/theme-shadow.jpg";
-import themeHuman from "../public/images/theme-human.jpg";
+import about1 from "../public/images/about/about-1.png";
+import about2 from "../public/images/about/about-2.png";
+import about3 from "../public/images/about/about-3.png";
+import about4 from "../public/images/about/about-4.png";
+import about5 from "../public/images/about/about-5.png";
+import about6 from "../public/images/about/about-6.png";
+import about7 from "../public/images/about/about-7.png";
+import about8 from "../public/images/about/about-8.png";
+import about9 from "../public/images/about/about-9.png";
+import about10 from "../public/images/about/about-10.png";
+import about11 from "../public/images/about/about-11.png";
 import { PixelStars } from "./PixelArt";
 import { Reveal } from "./Reveal";
 
@@ -40,12 +45,17 @@ const MARQUEE_IMAGES: Array<{
   alt: string;
   shape: "is-portrait" | "is-square" | "is-wide";
 }> = [
-  { src: aboutHall, alt: "Final pitch stage at NIT Patna", shape: "is-wide" },
-  { src: themeAgents, alt: "Autonomous AI showcase", shape: "is-portrait" },
-  { src: aboutCrowd, alt: "Builders collaborating overnight", shape: "is-square" },
-  { src: themeTime, alt: "Countdown hourglass mood", shape: "is-portrait" },
-  { src: themeShadow, alt: "Late-night code sprint", shape: "is-wide" },
-  { src: themeHuman, alt: "Human-centered VR build", shape: "is-square" },
+  { src: about1, alt: "Love For Code gallery moment 1", shape: "is-square" },
+  { src: about2, alt: "Love For Code gallery moment 2", shape: "is-wide" },
+  { src: about3, alt: "Love For Code gallery moment 3", shape: "is-square" },
+  { src: about4, alt: "Love For Code gallery moment 4", shape: "is-wide" },
+  { src: about5, alt: "Love For Code gallery moment 5", shape: "is-wide" },
+  { src: about6, alt: "Love For Code gallery moment 6", shape: "is-wide" },
+  { src: about7, alt: "Love For Code gallery moment 7", shape: "is-portrait" },
+  { src: about8, alt: "Love For Code gallery moment 8", shape: "is-portrait" },
+  { src: about9, alt: "Love For Code gallery moment 9", shape: "is-portrait" },
+  { src: about10, alt: "Love For Code gallery moment 10", shape: "is-wide" },
+  { src: about11, alt: "Love For Code gallery moment 11", shape: "is-wide" },
 ];
 
 export function About() {
@@ -124,7 +134,8 @@ export function About() {
                   alt={isDuplicate ? "" : img.alt}
                   fill
                   placeholder="blur"
-                  sizes="(max-width: 768px) 75vw, 32vw"
+                  quality={90}
+                  sizes="(max-width: 768px) 85vw, 580px"
                 />
               </div>
             );

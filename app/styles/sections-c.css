@@ -105,7 +105,7 @@
   gap: clamp(14px, 1.6vw, 24px);
   width: max-content;
   will-change: transform;
-  animation: lfcMarquee 36s linear infinite;
+  animation: lfcMarquee 66s linear infinite;
 }
 .about-marquee-wrap:hover .about-marquee-track {
   animation-play-state: paused;

@@ -1,10 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
+import boyCoder from "../public/images/hero/boy-coder.webp";
+import girlCoder from "../public/images/hero/girl-coder.webp";
 import {
-  PixelBuilderLeft,
-  PixelBuilderRight,
-  PixelCat,
   PixelCloud,
-  PixelHeart,
+  PixelMoon,
+  PixelPeekingCat,
   PixelSparkle,
   PixelSprite,
   PixelTree,
@@ -15,6 +16,19 @@ const GRASS_ROWS = [
   ".###.###..###..",
   "#####.#####.####",
   "..##..###...##.",
+];
+
+const BOKEH_DOTS = [
+  { id: 1, cls: "pixel-bokeh--1" },
+  { id: 2, cls: "pixel-bokeh--2" },
+  { id: 3, cls: "pixel-bokeh--3" },
+  { id: 4, cls: "pixel-bokeh--4" },
+  { id: 5, cls: "pixel-bokeh--5" },
+  { id: 6, cls: "pixel-bokeh--6" },
+  { id: 7, cls: "pixel-bokeh--7" },
+  { id: 8, cls: "pixel-bokeh--8" },
+  { id: 9, cls: "pixel-bokeh--9" },
+  { id: 10, cls: "pixel-bokeh--10" },
 ];
 
 const HERO_LINKS = [
@@ -47,6 +61,19 @@ export function PixelHero() {
         <PixelSparkle className="pixel-star pixel-star--7" />
         <PixelSparkle className="pixel-star pixel-star--8" />
 
+        {/* Soft glowing crescent moon */}
+        <span className="pixel-moon-wrap">
+          <span className="pixel-moon-glow" />
+          <PixelMoon className="pixel-moon" />
+        </span>
+
+        {/* Drifting warm fairy-light bokeh dots */}
+        <div className="pixel-bokeh-field">
+          {BOKEH_DOTS.map((dot) => (
+            <span key={dot.id} className={`pixel-bokeh ${dot.cls}`} />
+          ))}
+        </div>
+
         <PixelTree className="pixel-tree" />
       </div>
 
@@ -57,8 +84,6 @@ export function PixelHero() {
             <span className="pixel-title-line pixel-title-line--gold" aria-hidden="true">
               Love For
             </span>
-            <PixelCat className="pixel-hero-cat" />
-            <PixelHeart className="pixel-hero-heart" />
             <span className="pixel-title-line pixel-title-line--pink" aria-hidden="true">
               Code 2.0!
             </span>
@@ -79,9 +104,12 @@ export function PixelHero() {
             ))}
           </nav>
 
-          <Link href="/register" className="pixel-hero-cta" data-primary-cta="hero">
-            Register your team
-          </Link>
+          <div className="pixel-hero-cta-wrap">
+            <PixelPeekingCat className="pixel-cta-cat" />
+            <Link href="/register" className="pixel-hero-cta" data-primary-cta="hero">
+              Register your team
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -118,8 +146,24 @@ export function PixelHero() {
       </div>
 
       {/* Builders */}
-      <PixelBuilderLeft className="pixel-builder pixel-builder--left" />
-      <PixelBuilderRight className="pixel-builder pixel-builder--right" />
+      <Image
+        src={boyCoder}
+        alt=""
+        aria-hidden="true"
+        className="pixel-builder pixel-builder--left"
+        sizes="(max-width: 900px) 180px, 260px"
+        priority
+        draggable={false}
+      />
+      <Image
+        src={girlCoder}
+        alt=""
+        aria-hidden="true"
+        className="pixel-builder pixel-builder--right"
+        sizes="(max-width: 900px) 170px, 244px"
+        priority
+        draggable={false}
+      />
     </section>
   );
 }

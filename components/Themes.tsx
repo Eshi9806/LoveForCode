@@ -8,27 +8,27 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { THEMES } from "@/lib/data";
 import { PixelStars } from "./PixelArt";
-import themeCommunity from "../public/images/theme-community.jpg";
-import themeCyber from "../public/images/theme-cyber.jpg";
-import themeDisaster from "../public/images/theme-disaster.jpg";
-import themeFinance from "../public/images/theme-finance.jpg";
-import themeFood from "../public/images/theme-food.jpg";
-import themeHealth from "../public/images/theme-health2.jpg";
-import themeLaw from "../public/images/theme-law.jpg";
-import themeOpen from "../public/images/theme-open.jpg";
+import themeCommunity from "../public/images/themes/community-building.jpg";
+import themeCyber from "../public/images/themes/cybersecurity.jpg";
+import themeDisaster from "../public/images/themes/disaster-management.jpg";
+import themeFinance from "../public/images/themes/finance.jpg";
+import themeFood from "../public/images/themes/food-and-hunger.jpg";
+import themeHealth from "../public/images/themes/healthcare.jpg";
+import themeLaw from "../public/images/themes/law-and-justice.jpg";
+import themeOpen from "../public/images/tracks/open-innovation.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
 // Static imports give us intrinsic dimensions + automatic blur placeholders
 const THEME_IMAGES: Record<string, StaticImageData> = {
-  "/images/theme-community.jpg": themeCommunity,
-  "/images/theme-cyber.jpg": themeCyber,
-  "/images/theme-disaster.jpg": themeDisaster,
-  "/images/theme-finance.jpg": themeFinance,
-  "/images/theme-food.jpg": themeFood,
-  "/images/theme-health2.jpg": themeHealth,
-  "/images/theme-law.jpg": themeLaw,
-  "/images/theme-open.jpg": themeOpen,
+  "/images/themes/community-building.jpg": themeCommunity,
+  "/images/themes/cybersecurity.jpg": themeCyber,
+  "/images/themes/disaster-management.jpg": themeDisaster,
+  "/images/themes/finance.jpg": themeFinance,
+  "/images/themes/food-and-hunger.jpg": themeFood,
+  "/images/themes/healthcare.jpg": themeHealth,
+  "/images/themes/law-and-justice.jpg": themeLaw,
+  "/images/tracks/open-innovation.jpg": themeOpen,
 };
 
 const COUNT = THEMES.length;
@@ -410,13 +410,12 @@ export function Themes() {
               <span className="label-dot" /> 02 — The Themes
             </span>
             <h2 id="themes-title" className="themes-title pixel-section-title">
-              <span className="px-title-line px-title-gold">Eight themes.</span>{" "}
-              <span className="px-title-line px-title-pink">Start anywhere.</span>
+              <span className="px-title-line px-title-gold">Eight</span>
+              <span className="px-title-line px-title-gold">themes.</span>
+              <span className="px-title-line px-title-pink">Start</span>
+              <span className="px-title-line px-title-pink">anywhere.</span>
             </h2>
           </div>
-          <p className="themes-head-copy">
-            Eight problem spaces. Scroll to spin the wheel — it loops forever.
-          </p>
         </div>
 
         <div
