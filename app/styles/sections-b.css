@@ -10,6 +10,8 @@
 }
 .idcard-copy {
   grid-column: span 6;
+  min-width: 0;
+  max-width: 100%;
 }
 .idcard-panel {
   margin-top: 30px;
@@ -17,6 +19,8 @@
   border-radius: 18px;
   background: var(--wine-900);
   border: 1px solid var(--line-dark);
+  min-width: 0;
+  max-width: 100%;
 }
 .idcard-form {
   display: grid;
@@ -27,6 +31,7 @@
   display: flex;
   flex-direction: column;
   gap: 7px;
+  min-width: 0;
 }
 .field.full {
   grid-column: 1 / -1;
@@ -77,6 +82,8 @@
   align-items: center;
   gap: 10px;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding: 12px 14px;
   border-radius: 10px;
   border: 1px dashed var(--line-dark-strong);
@@ -91,7 +98,12 @@
   transition: border-color 0.25s var(--ease), color 0.25s var(--ease),
     background-color 0.25s var(--ease);
 }
+.idcard-upload svg {
+  flex-shrink: 0;
+}
 .idcard-upload span {
+  flex: 1 1 0;
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -154,6 +166,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
 }
 .idcard-stage-wrap {
   position: relative;
@@ -190,7 +204,17 @@
   opacity: 0.035;
   pointer-events: none;
   z-index: 4;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(22, 5, 9, 0.45) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(22, 5, 9, 0.35) 0 1px,
+      transparent 1px 3px
+    );
 }
 .idc-slot {
   position: absolute;
@@ -817,6 +841,11 @@
 }
 
 @media (max-width: 1024px) {
+  .idcard-grid,
+  .status-head,
+  .status-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .idcard-copy,
   .idcard-preview-wrap,
   .status-head-left,
@@ -826,7 +855,7 @@
     grid-column: 1 / -1;
   }
   .idcard-form {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .dash-steps {
     grid-template-columns: repeat(2, 1fr);

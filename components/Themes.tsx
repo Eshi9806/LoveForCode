@@ -2,7 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -70,6 +70,7 @@ export function Themes() {
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
   const activeRef = useRef(0);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const controlRef = useRef({
     nudge: (_dir: number) => {},
     focus: (_index: number) => {},
@@ -346,6 +347,26 @@ export function Themes() {
     };
   }, [isStatic]);
 
+  const handleStagePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (isStatic || e.pointerType === "mouse") return;
+    swipeStartRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handleStagePointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start || isStatic || e.pointerType === "mouse") return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      controlRef.current.nudge(dx < 0 ? 1 : -1);
+    }
+  };
+
+  const handleStagePointerCancel = () => {
+    swipeStartRef.current = null;
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -403,12 +424,35 @@ export function Themes() {
           role="region"
           aria-roledescription="carousel"
           aria-label="Hackathon themes"
+          onPointerDown={handleStagePointerDown}
+          onPointerUp={handleStagePointerUp}
+          onPointerCancel={handleStagePointerCancel}
         >
           <div className="themes-track">
             {THEMES.map((theme, idx) => {
               const isActive = active === idx;
               const themeImage = THEME_IMAGES[theme.image];
-              return (
+              const handleStagePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (isStatic || e.pointerType === "mouse") return;
+    swipeStartRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handleStagePointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start || isStatic || e.pointerType === "mouse") return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      controlRef.current.nudge(dx < 0 ? 1 : -1);
+    }
+  };
+
+  const handleStagePointerCancel = () => {
+    swipeStartRef.current = null;
+  };
+
+  return (
                 <article
                   key={theme.index}
                   ref={(el) => {

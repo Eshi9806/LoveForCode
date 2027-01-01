@@ -566,9 +566,7 @@ button {
 }
 
 /* ── Reveal Utility (GSAP controlled; safe fallback) ────── */
-[data-reveal] {
-  will-change: transform, opacity;
-}
+/* Reveal.tsx clears will-change after the entrance animation completes */
 
 /* ── Reduced Motion ─────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {

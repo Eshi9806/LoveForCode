@@ -25,7 +25,7 @@ export function Reveal({
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
-      gsap.set(el, { opacity: 1, y: 0 });
+      gsap.set(el, { opacity: 1, y: 0, clearProps: "willChange" });
       return;
     }
 
@@ -38,6 +38,9 @@ export function Reveal({
         duration: 0.95,
         delay: delay / 1000,
         ease: "power4.out",
+        onComplete: () => {
+          gsap.set(el, { clearProps: "willChange" });
+        },
         scrollTrigger: {
           trigger: el,
           start: "top 88%",
