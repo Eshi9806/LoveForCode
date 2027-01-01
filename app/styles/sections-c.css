@@ -521,6 +521,11 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
+  .about-split,
+  .sponsors-head,
+  .register-grid {
+    grid-template-columns: 1fr;
+  }
   .about-copy-col,
   .about-stats-col,
   .sponsors-head-left,
@@ -533,6 +538,9 @@
   .sponsor-matrix.tier-gold,
   .sponsor-matrix.tier-community {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .sponsor-matrix.tier-gold .sponsor-cell:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .footer-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

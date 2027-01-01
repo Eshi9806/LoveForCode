@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Equal, X } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 import { PixelHeart } from "./PixelArt";
@@ -21,6 +21,7 @@ export function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const [yieldCta, setYieldCta] = useState(false);
 
   useEffect(() => {
@@ -53,9 +54,72 @@ export function Nav() {
   }, [pathname]);
 
   useEffect(() => {
+    const lenis = window.__lfcLenis;
+    document.documentElement.style.overflow = open ? "hidden" : "";
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      lenis?.stop();
+    } else {
+      lenis?.start();
+    }
+
+    if (!open) {
+      return () => {
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+        window.__lfcLenis?.start();
+      };
+    }
+
+    let lastTouchY = 0;
+    const shouldBlockScroll = (target: EventTarget | null, deltaY: number) => {
+      const el = menuRef.current;
+      if (!el || !(target instanceof Node) || !el.contains(target)) {
+        return true;
+      }
+      const canScroll = el.scrollHeight > el.clientHeight + 1;
+      if (!canScroll) {
+        return true;
+      }
+      const atTop = el.scrollTop <= 0 && deltaY < 0;
+      const atBottom =
+        el.scrollTop + el.clientHeight >= el.scrollHeight - 1 && deltaY > 0;
+      return atTop || atBottom;
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (shouldBlockScroll(e.target, e.deltaY)) {
+        e.preventDefault();
+      }
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        lastTouchY = e.touches[0].clientY;
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      const currentY = e.touches[0].clientY;
+      const deltaY = lastTouchY - currentY;
+      lastTouchY = currentY;
+      if (shouldBlockScroll(e.target, deltaY)) {
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+
     return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
+      window.__lfcLenis?.start();
     };
   }, [open]);
 
@@ -119,7 +183,12 @@ export function Nav() {
         </div>
       </header>
 
-      <div className={`mobile-menu ${open ? "is-open" : ""}`} aria-hidden={!open}>
+      <div
+        ref={menuRef}
+        className={`mobile-menu ${open ? "is-open" : ""}`}
+        aria-hidden={!open}
+        data-lenis-prevent
+      >
         <div className="mobile-menu-head">
           <Link href="/" className="nav-brand" onClick={() => setOpen(false)}>
             <PixelHeart className="nav-brand-dot" />

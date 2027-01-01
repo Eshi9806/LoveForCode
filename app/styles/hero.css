@@ -313,6 +313,8 @@
   transform: translateY(-20px);
   transition: opacity 0.45s var(--ease), transform 0.55s var(--ease), visibility 0.45s;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .mobile-menu.is-open {
   opacity: 1;
@@ -370,6 +372,26 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-light-3);
+}
+
+@media (max-height: 540px) {
+  .mobile-menu {
+    padding: 12px var(--m) 18px;
+  }
+  .mobile-menu-head {
+    padding-bottom: 10px;
+  }
+  .mobile-nav-list {
+    margin-block: 6px;
+  }
+  .mobile-nav-link {
+    padding: 8px 4px;
+    font-size: clamp(1.1rem, 4vw, 1.45rem);
+  }
+  .mobile-menu-foot {
+    gap: 8px;
+    padding-top: 10px;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════

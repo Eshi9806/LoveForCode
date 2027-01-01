@@ -222,6 +222,7 @@ export function HelixTimeline({
   const targetProgressRef = useRef(0);
   const activeIndexRef = useRef(0);
   const panelCountRef = useRef(events.length);
+  const wakeRenderRef = useRef<() => void>(() => {});
 
   // Render each timeline event strictly once in chronological order
   const slots = useMemo(() => {
@@ -360,6 +361,7 @@ export function HelixTimeline({
             imageCache.set(src, img);
             paintPanelCanvas(canvas, slot.event, numLabel, img);
             texture.needsUpdate = true;
+            startLoop();
           };
           img.src = src;
         }
@@ -402,105 +404,13 @@ export function HelixTimeline({
     let rafId = 0;
     let lastTime = performance.now();
     let elapsed = 0;
+    let isVisible = true;
 
-    // Desktop ScrollTrigger scrub (smoothly integrated with Lenis)
-    let st: ScrollTrigger | null = null;
-    if (!mobileView) {
-      st = ScrollTrigger.create({
-        trigger: track,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.15,
-        onUpdate: (self) => {
-          targetProgressRef.current = self.progress;
-        },
-      });
-    }
-
-    // Raycaster click-to-focus
-    const raycaster = new THREE.Raycaster();
-    const pointerNdc = new THREE.Vector2();
-    let dragStartX = 0;
-    let dragMoved = false;
-    let dragging = false;
-    let dragProgressStart = 0;
-
-    const focusSlot = (slotIdx: number) => {
-      const denom = Math.max(1, slots.length - 1);
-      const nextP = THREE.MathUtils.clamp(slotIdx / denom, 0, 1);
-      targetProgressRef.current = nextP;
-
-      if (!mobileView && st) {
-        const scrollDest = st.start + nextP * (st.end - st.start);
-        if (window.__lfcLenis) {
-          window.__lfcLenis.scrollTo(scrollDest, { duration: 0.9 });
-        } else {
-          window.scrollTo({ top: scrollDest, behavior: "smooth" });
-        }
-      }
-    };
-
-    const onPointerDown = (e: PointerEvent) => {
-      dragging = mobileView;
-      dragStartX = e.clientX;
-      dragMoved = false;
-      dragProgressStart = targetProgressRef.current;
-    };
-
-    const onPointerMove = (e: PointerEvent) => {
-      const rect = host.getBoundingClientRect();
-      if (enableParallax && rect.width > 0 && rect.height > 0) {
-        mouseTargetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        mouseTargetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      }
-      if (Math.abs(e.clientX - dragStartX) > 6) dragMoved = true;
-
-      if (dragging && mobileView) {
-        const delta = (dragStartX - e.clientX) / Math.max(rect.width * 1.15, 260);
-        targetProgressRef.current = THREE.MathUtils.clamp(
-          dragProgressStart + delta,
-          0,
-          1
-        );
-      }
-    };
-
-    const onPointerUp = (e: PointerEvent) => {
-      dragging = false;
-      if (dragMoved) return;
-      const rect = host.getBoundingClientRect();
-      pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObjects(pickables, false);
-      if (hits.length > 0) {
-        const hitSlot = hits[0].object.userData?.slotIndex;
-        if (typeof hitSlot === "number") focusSlot(hitSlot);
-      }
-    };
-
-    const onPointerLeave = () => {
-      dragging = false;
-      mouseTargetX = 0;
-      mouseTargetY = 0;
-    };
-
-    // Resize handling
-    const ro = new ResizeObserver(() => {
-      const width = host.clientWidth || 1;
-      const height = host.clientHeight || 1;
-      camera.aspect = width / Math.max(height, 1);
-      camera.updateProjectionMatrix();
-      renderer.setSize(width, height);
-    });
-    ro.observe(host);
-
-    // Render loop
     const totalRot = (slots.length - 1) * HELIX_CONFIG.angleStep;
     const totalY = (slots.length - 1) * HELIX_CONFIG.helixPitch;
 
     const renderFrame = (now: number) => {
-      rafId = requestAnimationFrame(renderFrame);
+      rafId = 0;
 
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
@@ -534,6 +444,7 @@ export function HelixTimeline({
       // Determine nearest front-facing panel & modulate opacity/scale
       let bestSlot = 0;
       let bestScore = -Infinity;
+      let maxVisualDelta = 0;
 
       for (const p of panels) {
         const worldAngle = p.baseAngle + groupRotY;
@@ -555,8 +466,12 @@ export function HelixTimeline({
           : HELIX_CONFIG.backOpacity * Math.max(0.35, closeness);
         const targetScale = 1 + (HELIX_CONFIG.activeScale - 1) * Math.pow(closeness, 2.2) * Math.max(0, facing);
 
-        p.material.opacity += (targetOpacity - p.material.opacity) * 0.12;
-        const s = p.mesh.scale.x + (targetScale - p.mesh.scale.x) * 0.12;
+        const opacityDiff = targetOpacity - p.material.opacity;
+        const scaleDiff = targetScale - p.mesh.scale.x;
+        maxVisualDelta = Math.max(maxVisualDelta, Math.abs(opacityDiff), Math.abs(scaleDiff));
+
+        p.material.opacity += opacityDiff * 0.12;
+        const s = p.mesh.scale.x + scaleDiff * 0.12;
         p.mesh.scale.set(s, s, s);
       }
 
@@ -567,10 +482,19 @@ export function HelixTimeline({
       }
 
       renderer.render(scene, camera);
+
+      const needsContinuous = enableAmbient || enableParallax;
+      const isSettling =
+        dragging ||
+        Math.abs(targetProgressRef.current - currentProgress) > 0.0004 ||
+        maxVisualDelta > 0.002;
+      if (isVisible && (needsContinuous || isSettling)) {
+        rafId = requestAnimationFrame(renderFrame);
+      }
     };
 
     const startLoop = () => {
-      if (rafId) return;
+      if (!isVisible || rafId) return;
       lastTime = performance.now();
       rafId = requestAnimationFrame(renderFrame);
     };
@@ -579,11 +503,116 @@ export function HelixTimeline({
       cancelAnimationFrame(rafId);
       rafId = 0;
     };
+    wakeRenderRef.current = startLoop;
+
+    // Desktop ScrollTrigger scrub (smoothly integrated with Lenis)
+    let st: ScrollTrigger | null = null;
+    if (!mobileView) {
+      st = ScrollTrigger.create({
+        trigger: track,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.15,
+        onUpdate: (self) => {
+          targetProgressRef.current = self.progress;
+          startLoop();
+        },
+      });
+    }
+
+    // Raycaster click-to-focus
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let dragStartX = 0;
+    let dragMoved = false;
+    let dragging = false;
+    let dragProgressStart = 0;
+
+    const focusSlot = (slotIdx: number) => {
+      const denom = Math.max(1, slots.length - 1);
+      const nextP = THREE.MathUtils.clamp(slotIdx / denom, 0, 1);
+      targetProgressRef.current = nextP;
+      startLoop();
+
+      if (!mobileView && st) {
+        const scrollDest = st.start + nextP * (st.end - st.start);
+        if (window.__lfcLenis) {
+          window.__lfcLenis.scrollTo(scrollDest, { duration: 0.9 });
+        } else {
+          window.scrollTo({ top: scrollDest, behavior: "smooth" });
+        }
+      }
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      dragging = mobileView;
+      dragStartX = e.clientX;
+      dragMoved = false;
+      dragProgressStart = targetProgressRef.current;
+      startLoop();
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = host.getBoundingClientRect();
+      if (enableParallax && rect.width > 0 && rect.height > 0) {
+        mouseTargetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        mouseTargetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        startLoop();
+      }
+      if (Math.abs(e.clientX - dragStartX) > 6) dragMoved = true;
+
+      if (dragging && mobileView) {
+        const delta = (dragStartX - e.clientX) / Math.max(rect.width * 1.15, 260);
+        targetProgressRef.current = THREE.MathUtils.clamp(
+          dragProgressStart + delta,
+          0,
+          1
+        );
+        startLoop();
+      }
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      dragging = false;
+      if (dragMoved) return;
+      const rect = host.getBoundingClientRect();
+      pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(pickables, false);
+      if (hits.length > 0) {
+        const hitSlot = hits[0].object.userData?.slotIndex;
+        if (typeof hitSlot === "number") focusSlot(hitSlot);
+      }
+    };
+
+    const onPointerCancel = () => {
+      dragging = false;
+      dragMoved = false;
+    };
+
+    const onPointerLeave = () => {
+      dragging = false;
+      mouseTargetX = 0;
+      mouseTargetY = 0;
+    };
+
+    // Resize handling
+    const ro = new ResizeObserver(() => {
+      const width = host.clientWidth || 1;
+      const height = host.clientHeight || 1;
+      camera.aspect = width / Math.max(height, 1);
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+      startLoop();
+    });
+    ro.observe(host);
 
     // Stop the render loop entirely while the timeline is off-screen
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) startLoop();
+        isVisible = entries.some((entry) => entry.isIntersecting);
+        if (isVisible) startLoop();
         else stopLoop();
       },
       { threshold: 0.02 }
@@ -594,9 +623,11 @@ export function HelixTimeline({
     host.addEventListener("pointerdown", onPointerDown);
     host.addEventListener("pointermove", onPointerMove);
     host.addEventListener("pointerup", onPointerUp);
+    host.addEventListener("pointercancel", onPointerCancel);
     host.addEventListener("pointerleave", onPointerLeave);
 
     return () => {
+      wakeRenderRef.current = () => {};
       stopLoop();
       st?.kill();
       io.disconnect();
@@ -604,6 +635,7 @@ export function HelixTimeline({
       host.removeEventListener("pointerdown", onPointerDown);
       host.removeEventListener("pointermove", onPointerMove);
       host.removeEventListener("pointerup", onPointerUp);
+      host.removeEventListener("pointercancel", onPointerCancel);
       host.removeEventListener("pointerleave", onPointerLeave);
 
       panels.forEach((p) => {
@@ -626,6 +658,7 @@ export function HelixTimeline({
     const clamped = THREE.MathUtils.clamp(nextRaw, 0, count - 1);
     const nextP = clamped / Math.max(1, count - 1);
     targetProgressRef.current = nextP;
+    wakeRenderRef.current();
 
     if (!isMobile && trackRef.current) {
       const rect = trackRef.current.getBoundingClientRect();
